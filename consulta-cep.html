@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de CEP</title>
+</head>
+<body>
+
+    <h1>Consulta de CEP</h1>
+    <div class="cep-container">
+        CEP: <input type="text" id="cep-input" placeholder="Digite o CEP"><br/>
+        Logradouro: <input type="text" id="logradouro"><br/>
+        Bairro: <input type="text" id="bairro"><br/>
+        Cidade: <input type="text" id="cidade"><br/>
+        Estado: <input type="text" id="estado"><br/>
+    </div>
+    
+    <script>
+
+        document.getElementById("cep-input").addEventListener('blur', function(){
+            
+            const cep = document.getElementById('cep-input').value; //Sempre utilizar para pegar o valor de campo (id.value)
+
+            fetch(`https://viacep.com.br/ws/${cep}/json/`)// Faz requisição da URL
+                .then(response => response.json())// Processando a resposta e convertendo para JSON
+                .then(data => {
+                    
+                    document.getElementById('logradouro').value = data.logradouro;
+                    document.getElementById('bairro').value = data.bairro;
+                    document.getElementById('cidade').value = data.localidade;
+                    document.getElementById('estado').value = data.uf;
+                                           
+                    
+                })// Acessando ou Exibindo os dados
+                .then(error => console.log('Deu erro: ' + error));// Tratando erros
+        });
+    </script>
+   
+</body>
+</html>
+<!-- JSON é um objeto do JavaScript (possui chave e valor)-->
